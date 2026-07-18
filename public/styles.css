@@ -1,0 +1,151 @@
+:root {
+  color: #172033;
+  background: #eef2f7;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 3rem 1rem;
+}
+
+.shell {
+  width: min(760px, 100%);
+  margin: auto;
+  padding: 2.5rem;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 18px 50px rgb(29 45 73 / 12%);
+}
+
+.eyebrow {
+  margin: 0;
+  color: #5969e8;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+h1 {
+  margin: 0.3rem 0;
+  font-size: 2.6rem;
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr 150px auto;
+  gap: 1rem;
+  align-items: end;
+  margin: 2.5rem 0;
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+input,
+select,
+button {
+  min-height: 42px;
+  border: 1px solid #ced5e2;
+  border-radius: 9px;
+  padding: 0 0.85rem;
+  font: inherit;
+}
+
+button {
+  border-color: #5969e8;
+  color: white;
+  background: #5969e8;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.secondary {
+  border-color: #ced5e2;
+  color: #33405a;
+  background: white;
+}
+
+.danger {
+  min-height: 34px;
+  border-color: transparent;
+  color: #b3261e;
+  background: transparent;
+}
+
+.section-heading,
+.task {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.section-heading {
+  justify-content: space-between;
+}
+
+#task-list {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.task {
+  padding: 0.85rem 1rem;
+  border: 1px solid #e1e6ee;
+  border-left: 5px solid #97a2b5;
+  border-radius: 10px;
+}
+
+.task > span:nth-child(2) {
+  flex: 1;
+}
+
+.priority-high {
+  border-left-color: #d7332f;
+}
+
+.priority-medium {
+  border-left-color: #e7a400;
+}
+
+.priority-low {
+  border-left-color: #2f9b59;
+}
+
+.badge {
+  color: #596274;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+.completed {
+  color: #7d8798;
+  text-decoration: line-through;
+}
+
+@media (max-width: 620px) {
+  body {
+    padding: 0;
+  }
+
+  .shell {
+    min-height: 100vh;
+    padding: 1.5rem;
+    border-radius: 0;
+  }
+
+  form {
+    grid-template-columns: 1fr;
+  }
+}

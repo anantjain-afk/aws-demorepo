@@ -1,0 +1,14 @@
+{
+  "name": "taskboard-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Small task board used to demonstrate automated GitHub issue triage.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

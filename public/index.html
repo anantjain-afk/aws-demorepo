@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskBoard Demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <p class="eyebrow">DEMO PROJECT</p>
+        <h1>TaskBoard</h1>
+        <p>Track small tasks without the clutter.</p>
+      </header>
+
+      <form id="task-form">
+        <label>
+          Task title
+          <input id="title" name="title" maxlength="100" required />
+        </label>
+        <label>
+          Priority
+          <select id="priority" name="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+        <button type="submit">Add task</button>
+      </form>
+
+      <section aria-labelledby="tasks-heading">
+        <div class="section-heading">
+          <h2 id="tasks-heading">Tasks</h2>
+          <button id="clear-completed" class="secondary">Clear completed</button>
+        </div>
+        <p id="status" role="status"></p>
+        <ul id="task-list"></ul>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
