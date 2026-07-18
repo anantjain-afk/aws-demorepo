@@ -3,24 +3,27 @@ import test from "node:test";
 
 import { createTaskStore } from "../src/task-store.mjs";
 
-test("creates and lists a task", () => {
+test("creates and lists a task", async () => {
   const store = createTaskStore();
-  const task = store.create({ title: "Write docs", priority: "low" });
+  await store.clear();
+  const task = await store.create({ title: "Write docs", priority: "low" });
 
   assert.equal(task.title, "Write docs");
   assert.equal(task.completed, false);
-  assert.deepEqual(store.list(), [task]);
+  assert.deepEqual(await store.list(), [task]);
 });
 
-test("updates task completion", () => {
+test("updates task completion", async () => {
   const store = createTaskStore();
-  const task = store.create({ title: "Test API" });
-  const updated = store.update(task.id, { completed: true });
+  await store.clear();
+  const task = await store.create({ title: "Test API" });
+  const updated = await store.update(task.id, { completed: true });
 
   assert.equal(updated.completed, true);
 });
 
-test("rejects a task without a title", () => {
+test("rejects a task without a title", async () => {
   const store = createTaskStore();
-  assert.throws(() => store.create({ title: "  " }), /Title is required/);
+  await store.clear();
+  await assert.rejects(store.create({ title: "  " }), /Title is required/);
 });

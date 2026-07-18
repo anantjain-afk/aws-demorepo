@@ -16,7 +16,9 @@ const contentTypes = {
 };
 
 function sendJson(response, status, body) {
-  response.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });
+  response.writeHead(status, {
+    "Content-Type": "application/json; charset=utf-8",
+  });
   response.end(JSON.stringify(body));
 }
 
@@ -35,7 +37,8 @@ async function serveStatic(pathname, response) {
   try {
     const body = await readFile(filePath);
     response.writeHead(200, {
-      "Content-Type": contentTypes[extname(filePath)] ?? "application/octet-stream",
+      "Content-Type":
+        contentTypes[extname(filePath)] ?? "application/octet-stream",
     });
     response.end(body);
   } catch {
@@ -49,25 +52,25 @@ export function createApp() {
 
     try {
       if (url.pathname === "/api/tasks" && request.method === "GET") {
-        return sendJson(response, 200, store.list());
+        return sendJson(response, 200, await store.list());
       }
 
       if (url.pathname === "/api/tasks" && request.method === "POST") {
         const input = await readJson(request);
-        return sendJson(response, 201, store.create(input));
+        return sendJson(response, 201, await store.create(input));
       }
 
       const taskMatch = url.pathname.match(/^\/api\/tasks\/([^/]+)$/);
       if (taskMatch && request.method === "PATCH") {
         const input = await readJson(request);
-        const task = store.update(taskMatch[1], input);
+        const task = await store.update(taskMatch[1], input);
         return task
           ? sendJson(response, 200, task)
           : sendJson(response, 404, { error: "Task not found" });
       }
 
       if (taskMatch && request.method === "DELETE") {
-        return store.remove(taskMatch[1])
+        return (await store.remove(taskMatch[1]))
           ? sendJson(response, 204, null)
           : sendJson(response, 404, { error: "Task not found" });
       }
