@@ -21,6 +21,118 @@ npm test
 Task data is currently stored in memory. This is intentional and gives the
 demo repository a realistic high-severity backend issue.
 
+## API reference
+
+Base URL: `http://localhost:3000`
+
+All API endpoints return JSON.
+
+### `GET /api/tasks`
+
+- Request body: none
+- Success response: `200 OK`
+
+```json
+[
+	{
+		"id": "uuid",
+		"title": "Ship docs",
+		"priority": "medium",
+		"completed": false,
+		"createdAt": "2026-07-18T10:00:00.000Z"
+	}
+]
+```
+
+- Common error response: `400 Bad Request`
+
+```json
+{ "error": "<message>" }
+```
+
+### `POST /api/tasks`
+
+- Request body:
+
+```json
+{
+	"title": "Ship docs",
+	"priority": "medium"
+}
+```
+
+- Success response: `201 Created`
+
+```json
+{
+	"id": "uuid",
+	"title": "Ship docs",
+	"priority": "medium",
+	"completed": false,
+	"createdAt": "2026-07-18T10:00:00.000Z"
+}
+```
+
+- Common error response: `400 Bad Request`
+
+```json
+{ "error": "Title is required" }
+```
+
+or
+
+```json
+{ "error": "Priority must be low, medium, or high" }
+```
+
+### `PATCH /api/tasks/:id`
+
+- Request body (any subset of fields):
+
+```json
+{
+	"title": "Ship docs today",
+	"priority": "high",
+	"completed": true
+}
+```
+
+- Success response: `200 OK`
+
+```json
+{
+	"id": "uuid",
+	"title": "Ship docs today",
+	"priority": "high",
+	"completed": true,
+	"createdAt": "2026-07-18T10:00:00.000Z"
+}
+```
+
+- Common error response: `404 Not Found`
+
+```json
+{ "error": "Task not found" }
+```
+
+### `DELETE /api/tasks/:id`
+
+- Request body: none
+- Success response: `204 No Content` (response body is `null`)
+- Common error response: `404 Not Found`
+
+```json
+{ "error": "Task not found" }
+```
+
+### Create task example (`curl`)
+
+```bash
+curl -X POST http://localhost:3000/api/tasks \
+	-H "Content-Type: application/json" \
+	-d '{"title":"Ship docs","priority":"medium"}'
+```
+
 ## Push this project to GitHub
 
 Create an empty GitHub repository, then run these commands from this folder:
